@@ -1,0 +1,165 @@
+/* DASAR */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+.site-navigation {
+    padding: 15px 30px;
+    background: #ffffff;
+}
+
+#main-menu ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#main-menu a {
+    color: #0b2f6b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.header-btn,
+.btn_one {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.header-btn {
+    color: #0b2f6b;
+}
+
+.btn_one {
+    color: #ffffff;
+    background: linear-gradient(
+        to right,
+        #071a3d 0%,
+        #0b2f6b 55%,
+        #1264c8 100%
+    );
+}
+
+/* HALAMAN TOKO */
+.page-header {
+    height: 400px;
+    margin: 30px;
+    border-radius: 12px;
+    background: url("/assetsAdmin/images/orbit_banner.png") center / cover
+        no-repeat;
+}
+
+/* CONTAINER GAME */
+.game-container {
+    width: auto;
+    margin: 30px;
+    padding: 20px;
+    border-radius: 12px;
+    background: linear-gradient(to top, #071a3d, #0b2f6b 55%, #1264c8);
+}
+
+/* GAMBAR GAME */
+.game-container .card-img-top {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* TOMBOL BELI */
+.game-container .btn {
+    color: #ffffff;
+    background: #0b2f6b;
+}
+
+/* HALAMAN KATALOG */
+.katalog {
+    min-height: 100vh;
+    padding: 30px;
+    background: url("/assetsUser/img/bg.png") center / cover no-repeat;
+}
+
+/* CONTAINER KATALOG */
+.katalog .game-container {
+    width: auto;
+    margin: 0;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: transparent;
+}
+
+.katalog .game-container .row {
+    justify-content: center;
+}
+
+.katalog .game-container .col {
+    max-width: 300px;
+}
+
+/* CARD KATALOG */
+.katalog .game-container .card {
+    height: 100%;
+    overflow: hidden;
+    border: none;
+    border-radius: 10px;
+}
+
+.katalog .game-container .card-img-top {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .site-navigation {
+        padding: 15px;
+    }
+
+    #main-menu ul {
+        gap: 15px;
+    }
+
+    .page-header {
+        height: 200px;
+        margin: 15px;
+    }
+
+    .game-container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .game-container .card-img-top {
+        height: 300px;
+    }
+
+    .katalog {
+        padding: 15px;
+    }
+
+    .katalog .game-container .col {
+        max-width: 350px;
+    }
+
+    .katalog .game-container .card-img-top {
+        height: 300px;
+    }
+}
