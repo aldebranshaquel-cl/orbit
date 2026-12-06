@@ -22,15 +22,24 @@
                 </li>
 
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('admin.data-game') }}"
-                       class="sidebar-menu-link {{ request()->routeIs('admin.data-game') ? 'active' : '' }}"
-                       id="menu-game"
-                       title="Data Game">
+                    <a href="{{ route('admin.game.index') }}"
+                    class="sidebar-menu-link {{ request()->routeIs('admin.game.*') ? 'active' : '' }}"
+                    id="menu-game"
+                    title="Data Game">
                         <i class="bi bi-controller"></i>
                         <span>Data Game</span>
                     </a>
                 </li>
 
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('admin.kategori.index') }}"
+                    class="sidebar-menu-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}"
+                    id="menu-kategori" title="Data Kategori">
+                    <i class="bi bi-tags"></i>
+                    <span>Data Kategori</span>
+                    </a>
+                </li>
+                
             </ul>
 
         </div>

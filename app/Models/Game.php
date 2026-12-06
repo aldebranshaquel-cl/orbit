@@ -26,6 +26,17 @@ class Game extends Model
     // Setiap game dimiliki oleh satu kategori
     public function kategori()
     {
-        return $this->belongsTo(Kategori::class);
+        return $this->belongsTo(Kategori::class, 'kategori_id');
+    }
+
+    public function getCoverUrlAttribute(): string
+    {
+        if (! $this->cover) {
+            return asset('assetsUser/img/course/1.png');   // gambar bawaan
+        }
+ 
+        return str_starts_with($this->cover, 'course/')
+            ? asset('assetsUser/img/' . $this->cover)       // aset template
+            : asset('storage/' . $this->cover);             // hasil upload
     }
 }

@@ -2,19 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Game;
 
 class Kategori extends Model
 {
-    // Nama tabel ditulis manual karena Laravel akan menebak "kategoris"
+    use HasFactory;
+
     protected $table = 'kategori';
 
-    // Kolom yang boleh diisi secara massal (create / update)
     protected $fillable = ['nama_kategori'];
 
-    // Satu kategori memiliki banyak game
-    public function games()
+    public function game()
     {
-        return $this->hasMany(Game::class);
+        return $this->hasMany(Game::class, 'kategori_id');
     }
 }

@@ -63,11 +63,9 @@
 
                 <div class="col">
                     <div class="card">
-
-                        <img src="{{ asset('assetsAdmin/images/' . $item->game->cover) }}"
-                             class="card-img-top"
-                             alt="{{ $item->game->nama_game }}">
-
+                    <img src="{{ $item->game->cover_url }}"
+                        class="card-img-top"
+                        alt="{{ $item->game->nama_game }}">
                     </div>
                 </div>
 

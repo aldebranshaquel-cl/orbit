@@ -1,8 +1,108 @@
+
 @extends('layout.admin')
 
 @section('content')
 
-@include('layout.create_search')
+@include('admin._alert')
+
+<style>
+    .game-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: none;
+        border-radius: 12px;
+    }
+
+    .game-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .game-card .card-body {
+        flex: 1;
+    }
+
+    .game-card .card-title {
+        font-weight: bold;
+        color: #0b2f6b;
+    }
+
+    .game-card .card-text {
+        min-height: 48px;
+    }
+
+    .game-card .card-footer {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 15px;
+    }
+    
+    .search-container {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .search-container .form-control {
+        width: 220px;
+        padding: 8px;
+        border-radius: 8px;
+    }
+
+    .btn-tambah {
+        background-color: #1264c8;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .btn-cari {
+        background-color: #1264c8;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+    }
+
+</style>
+
+    <div class="search-container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+            <a href="{{ route('admin.game.create') }}"
+            class="btn btn-tambah">
+                <i class="bi bi-plus-lg"></i> Tambah Game
+            </a>
+
+            <form action="{{ route('admin.game.index') }}"
+                method="GET"
+                class="d-flex gap-2">
+
+                <input type="text"
+                    name="q"
+                    value="{{ request('q') }}"
+                    class="form-control"
+                    placeholder="Cari game...">
+
+                <button type="submit" class="btn btn-cari">
+                    <i class="bi bi-search"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
 
 <div style="
     background: linear-gradient(to top, #071a3d 0%, #0b2f6b 55%, #1264c8 100%);
@@ -17,7 +117,8 @@
         @forelse ($game as $item)
 
         <div class="col">
-            <div class="card h-100">
+
+            <div class="card game-card">
 
                 <img src="{{ asset('assetsAdmin/images/' . $item->cover) }}"
                      class="card-img-top"
@@ -55,20 +156,38 @@
 
                 </div>
 
-                <div class="card-footer d-flex gap-2 bg-white border-0">
+                <div class="card-footer bg-white border-0">
 
-                    <a href="#" class="btn btn-sm"
-                       style="background-color: #1264c8; color: white">
+                    <a href="{{ route('admin.game.show', $item) }}"
+                       class="btn btn-sm"
+                       style="background-color: #1264c8; color: white;">
+                        <i class="bi bi-eye"></i> Detail
+                    </a>
+
+                    <a href="{{ route('admin.game.edit', $item) }}"
+                       class="btn btn-sm"
+                       style="background-color: #f0ad4e; color: white;">
                         <i class="bi bi-pencil"></i> Edit
                     </a>
 
-                    <a href="#" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i> Hapus
-                    </a>
+                    <form action="{{ route('admin.game.destroy', $item) }}"
+                          method="POST"
+                          onsubmit="return confirm('Yakin ingin menghapus game ini?')">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i> Hapus
+                        </button>
+
+                    </form>
 
                 </div>
 
             </div>
+
         </div>
 
         @empty
