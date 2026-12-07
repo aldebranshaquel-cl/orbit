@@ -3,15 +3,15 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     public function run(): void
     {
+        // UserSeeder untuk membuat akun admin dan user.
+        // KategoriSeeder dijalankan sebelum GameSeeder.
         $this->call([
+            UserSeeder::class,
             KategoriSeeder::class,
             GameSeeder::class,
         ]);

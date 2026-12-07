@@ -34,10 +34,35 @@
 
             <!-- MENU KANAN -->
             <div class="d-flex align-items-center gap-3">
-                <a href="#" class="header-btn">Sign In</a>
-                <a href="#" class="btn_one">Sign Up</a>
-            </div>
 
+                {{-- Tampil hanya untuk tamu (belum login) --}}
+                @guest
+                    <a href="{{ route('login') }}" class="header-btn">Sign In</a>
+                    <a href="{{ route('register') }}" class="btn_one">Sign Up</a>
+                @endguest
+
+                {{-- Tampil hanya untuk yang sudah login --}}
+                @auth
+                    @if (Auth::user()->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="header-btn">Admin</a>
+                    @else
+                        <span class="header-btn">
+                            Halo, {{ Str::before(Auth::user()->name, ' ') }}
+                        </span>
+                    @endif
+
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                        @csrf
+                        <a href="{{ route('logout') }}"
+                        class="btn_one"
+                        style="padding: 12px 20px;"
+                        onclick="event.preventDefault(); this.closest('form').submit();">
+                            Logout
+                        </a>
+                    </form>
+                @endauth
+
+            </div>
         </div>
     </div>
 </div>

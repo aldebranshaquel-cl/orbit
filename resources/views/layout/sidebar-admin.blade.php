@@ -45,4 +45,16 @@
         </div>
     </div>
 
+    <div class="sidebar-profile-info">
+
+        <div class="sidebar-profile-name">
+            {{ Auth::user()->name }}
+        </div>
+
+        <div class="sidebar-profile-email">
+            {{ Auth::user()->email }}
+        </div>
+
+    </div>
+
 </div>
