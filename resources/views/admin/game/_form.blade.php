@@ -96,7 +96,8 @@
             <img src="{{ $game->cover_url }}"
                 alt="Cover {{ $game->nama_game }}"
                 class="img-thumbnail mt-2"
-                style="max-height: 120px;">
+                style="max-height:
+                 120px;">
         @endif
     </div>
 

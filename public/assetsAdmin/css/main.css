@@ -49,10 +49,6 @@ a {
     color: #ffffff;
 }
 
-.sidebar-brand i {
-    font-size: 1.5rem;
-}
-
 .sidebar-menu-section {
     margin-bottom: 1.75rem;
 }
@@ -68,8 +64,7 @@ a {
     text-transform: uppercase;
 }
 
-.sidebar-menu-list,
-.sidebar-submenu {
+.sidebar-menu-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -116,57 +111,7 @@ a {
     background: #ffffff;
 }
 
-.sidebar-submenu {
-    padding-left: 2.5rem;
-    margin: 0.25rem 0 0.5rem;
-}
-
-.sidebar-submenu-link {
-    display: block;
-    padding: 0.45rem 0;
-    color: #c5d5ed;
-    font-size: 0.875rem;
-}
-
-.sidebar-submenu-link:hover {
-    color: #ffffff;
-}
-
-.sidebar-profile {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: auto;
-    padding: 0.85rem;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-}
-
-.sidebar-profile-img {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    object-fit: cover;
-}
-
-.sidebar-profile-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.sidebar-profile-name {
-    margin-bottom: 0.1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.sidebar-profile-email {
-    color: #c5d5ed;
-    font-size: 0.75rem;
-}
-
+/* MAIN WRAPPER */
 .main-wrapper {
     display: flex;
     flex-direction: column;
@@ -175,6 +120,7 @@ a {
     padding: 2rem 2.5rem;
 }
 
+/* NAVBAR */
 .navbar-custom {
     position: sticky;
     top: 0;
@@ -186,6 +132,7 @@ a {
     margin: -2rem -2.5rem 2rem;
     padding: 1.25rem 2.5rem;
     background: rgba(244, 246, 248, 0.9);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
@@ -250,41 +197,6 @@ a {
     border-radius: 12px;
 }
 
-.game-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.btn-tambah-game {
-    background: #1264c8;
-    color: white;
-    padding: 9px 15px;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.search-game {
-    display: flex;
-    gap: 5px;
-}
-
-.search-game input {
-    padding: 8px 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-.search-game button {
-    padding: 8px 12px;
-    background: #1264c8;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
 /* CARD */
 .card {
     margin-bottom: 1.5rem;
@@ -295,54 +207,10 @@ a {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
-.card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.25rem;
-    padding: 0;
-    background: transparent;
-    border: none;
-}
-
 .card-title {
     margin-bottom: 0;
     color: #0b130f;
     font-size: 1.1rem;
-    font-weight: 700;
-}
-
-.card-stat {
-    height: 100%;
-}
-
-.stat-label {
-    margin-bottom: 0.75rem;
-    color: #6b7280;
-    font-size: 0.875rem;
-}
-
-.stat-value {
-    margin-bottom: 0.75rem;
-    color: #0b130f;
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-/* FOOTER */
-.footer-custom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
-    padding: 1.5rem 0 0.5rem;
-    color: #6b7280;
-    font-size: 0.8rem;
-}
-
-.footer-logo {
-    color: #0b2f6b;
     font-weight: 700;
 }
 

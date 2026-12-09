@@ -11,7 +11,14 @@ class Transaksi extends Model
 
     protected $fillable = [
         'user_id',
+        'game_id',
         'total_harga',
         'status',
     ];
+
+    public function game()
+    {
+        return $this->belongsTo(Game::class, 'game_id');
+    }
+
 }

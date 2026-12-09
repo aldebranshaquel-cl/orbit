@@ -17,7 +17,7 @@ class GameController extends Controller
                 $query->where('nama_game', 'like', "%{$cari}%");
             })
             ->orderBy('nama_game')
-            ->paginate(10);
+            ->paginate(9);
 
         return view('admin.data-game', compact('game'));
     }
@@ -70,18 +70,13 @@ class GameController extends Controller
             'kategori_id' => 'Kategori',
             'nama_game'   => 'Nama game',
             'developer'   => 'Developer',
-            'publisher'   => 'Publisher',
+            'publisher'  => 'Publisher',
             'tahun_rilis' => 'Tahun rilis',
             'platform'    => 'Platform',
-            'deskripsi'   => 'Deskripsi',            
+            'deskripsi'   => 'Deskripsi',
             'harga'       => 'Harga',
             'cover'       => 'Cover game',
         ]);
-
-        // File cover diproses terpisah
-        unset($data['cover']);
-
-        return $data;
     }
  
     public function show(Game $game)

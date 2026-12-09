@@ -13,12 +13,15 @@ use App\Http\Controllers\HomeController;
 
 Route::get('/', [HomeController::class, 'beranda'])->name('user.beranda');
 
-Route::get('/katalogGame', [HomeController::class, 'katalogGame'])->name('user.katalog-game');
+Route::get('/katalogGame', [HomeController::class, 'katalogGame'])
+    ->middleware('auth')
+    ->name('user.katalog-game');
 
 Route::get('/game/{id}', [HomeController::class, 'detailGame'])
     ->name('user.game.detail');
 
 Route::post('/game/{id}/beli', [HomeController::class, 'beliGame'])
+    ->middleware('auth')
     ->name('user.game.beli');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //

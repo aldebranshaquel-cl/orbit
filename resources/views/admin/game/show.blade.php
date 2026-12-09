@@ -9,6 +9,7 @@
 <style>
     .detail-container {
         background: linear-gradient(to top, #071a3d, #0b2f6b 55%, #1264c8);
+        margin: 30px;
         padding: 25px;
         border-radius: 12px;
         color: white;
@@ -62,6 +63,7 @@
 
     @media (max-width: 768px) {
         .detail-container {
+            margin: 15px;
             padding: 15px;
         }
 
@@ -89,29 +91,21 @@
     <div class="detail-content">
 
         <div class="detail-image">
-            @if ($game->cover)
-                <img src="{{ asset('assetsAdmin/images/' . $game->cover) }}"
-                     class="detail-cover"
-                     alt="{{ $game->nama_game }}">
-            @else
-                <div class="bg-secondary rounded d-flex align-items-center justify-content-center"
-                     style="height: 450px;">
-                    Cover tidak tersedia
-                </div>
-            @endif
+            <img src="{{ asset('storage/' . $game->cover) }}"
+                class="detail-cover"
+                alt="{{ $game->nama_game }}">
         </div>
 
         <div class="detail-info">
 
-            <h4>{{ $game->nama_game }}</h4>
+            <h3>{{ $game->nama_game }}</h3>
 
-            <img src="{{ $buku->cover_url }}" alt="Cover {{ $buku->judul }}"
-                 class="img-thumbnail mb-3" style="max-height: 220px;">
-
-            <p class="deskripsi">
+            <p>
                 <strong>Tentang Game Ini:</strong>
+                <br>
                 {{ $game->deskripsi }}
             </p>
+
 
             <p>
                 <strong>Developer:</strong>
@@ -134,30 +128,21 @@
             </p>
 
             <p>
-                <strong>Platform:</strong>
-                {{ $game->platform }}
-            </p>
-
-            <p>
                 <strong>Harga:</strong>
                 Rp{{ number_format($game->harga, 0, ',', '.') }}
             </p>
 
-            <div class="d-flex gap-2 mt-4">
+            <a href="{{ route('admin.game.index') }}"
+               class="btn mt-3" style="background: linear-gradient(to right, #071a3d 0%, #0b2f6b 55%, #1264c8 100%); color: white;">
+                <i class="bi bi-arrow-left"></i>
+                Kembali
+            </a>
 
-                <a href="{{ route('admin.game.edit', $game) }}"
-                   class="btn-custom btn-custom-warning">
-                    <i class="bi bi-pencil"></i>
-                    Edit
-                </a>
-
-                <a href="{{ route('admin.game.index') }}"
-                   class="btn-custom btn-custom-secondary">
-                    <i class="bi bi-arrow-left"></i>
-                    Kembali
-                </a>
-
-            </div>
+            <a href="{{ route('admin.game.edit', $game) }}"
+               class="btn mt-3" style="color: #0b2f6b">
+                <i class="bi bi-pencil"></i>
+                Edit
+            </a>
 
         </div>
 

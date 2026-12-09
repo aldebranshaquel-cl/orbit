@@ -20,7 +20,6 @@
     <div class="container-fluid">
         <div class="d-flex justify-content-between align-items-center">
 
-            <!-- MENU KIRI -->
             <nav id="main-menu">
                 <ul>
                     <li>
@@ -32,7 +31,6 @@
                 </ul>
             </nav>
 
-            <!-- MENU KANAN -->
             <div class="d-flex align-items-center gap-3">
 
                 {{-- Tampil hanya untuk tamu (belum login) --}}

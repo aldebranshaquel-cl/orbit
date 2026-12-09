@@ -15,7 +15,6 @@
     .detail-content {
         display: flex;
         gap: 25px;
-        align-items: stretch;
     }
 
     .detail-image {
@@ -41,7 +40,6 @@
 
     .detail-info h3 {
         color: #0b2f6b;
-        font-weight: bold;
         margin-bottom: 25px;
     }
 
@@ -87,23 +85,21 @@
 
     <div class="detail-content">
 
-        <!-- GAMBAR GAME -->
         <div class="detail-image">
-            <img src="{{ asset('assetsAdmin/images/' . $game->cover) }}"
-                 class="detail-cover"
-                 alt="{{ $game->nama_game }}">
+            <img src="{{ asset('storage/' . $game->cover) }}"
+                class="detail-cover"
+                alt="{{ $game->nama_game }}">
         </div>
 
-        <!-- INFORMASI GAME -->
         <div class="detail-info">
 
             <h3>{{ $game->nama_game }}</h3>
 
             <p>
                 <strong>Tentang Game Ini:</strong>
+                <br>
                 {{ $game->deskripsi }}
             </p>
-
 
             <p>
                 <strong>Developer:</strong>
@@ -131,9 +127,9 @@
             </p>
 
             <a href="{{ route('user.beranda') }}"
-               class="btn btn-secondary mt-3">
-                <i class="bi bi-arrow-left"></i>
-                Kembali
+                class="btn mt-3"
+                style="background: linear-gradient(to right, #071a3d, #1264c8); color: white;">
+                <i class="bi bi-arrow-left"></i> Kembali
             </a>
 
         </div>

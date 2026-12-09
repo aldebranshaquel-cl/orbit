@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -28,37 +29,58 @@
                 <div class="dropdown">
 
                     <button class="navbar-profile-btn dropdown-toggle"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            id="profile-dropdown">
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        id="profile-dropdown">
 
-                    <span class="navbar-profile-name d-none d-md-inline">
-                        {{ Auth::user()->name }}
-                    </span>
+                        <span class="navbar-profile-name d-none d-md-inline">
+                            {{ Auth::user()->name }}
+                        </span>
 
                         <i class="bi bi-chevron-down navbar-profile-caret"></i>
 
                     </button>
 
-                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
-                    <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
-                    <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person"></i> Profil Saya</a></li>
-                    <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="bi bi-house"></i> Lihat Website</a></li>
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
-                    <li>
-                        <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <a class="dropdown-item text-danger" href="{{ route('logout') }}"
-                            onclick="event.preventDefault(); this.closest('form').submit();">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </a>
-                        </form>
-                    </li>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile"
+                        aria-labelledby="profile-dropdown">
+
+                        <li class="dropdown-header">
+                            Halo, {{ Auth::user()->name }}
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                <i class="bi bi-person"></i> Profil Saya
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="{{ route('user.beranda') }}">
+                                <i class="bi bi-house"></i> Lihat Website
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+
+                                <a class="dropdown-item text-danger"
+                                    href="{{ route('logout') }}"
+                                    onclick="event.preventDefault(); this.closest('form').submit();">
+
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+
+                                </a>
+                            </form>
+                        </li>
+
                     </ul>
-                    
+
                 </div>
 
             </div>
@@ -70,12 +92,6 @@
         <div class="card p-4 border-light shadow-sm text-center">
             @yield('content')
         </div>
-
-        <footer class="footer-custom">
-            <div class="footer-left">
-                <span class="footer-logo">Orbit Admin</span>
-            </div>
-        </footer>
 
     </div>
 
