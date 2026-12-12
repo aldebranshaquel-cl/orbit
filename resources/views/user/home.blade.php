@@ -31,7 +31,7 @@
                         <button type="button"
                             class="btn"
                             style="background: linear-gradient(to right, #071a3d, #1264c8); color: white;"
-                            onclick="if(confirm('Yakin ingin membeli game ini?')) document.getElementById('beli-{{ $item->id }}').submit()">
+                            onclick="konfirmasiBeli('{{ $item->id }}')">
                             <i class="bi bi-cart-plus"></i> Beli
                         </button>
 
@@ -62,3 +62,5 @@
 </div>
 
 @endsection
+
+<script src="{{ asset('js/script.js') }}"></script>

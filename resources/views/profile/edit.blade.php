@@ -5,7 +5,10 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-12" style="background-image: url('{{ asset('assetsUser/img/bg-register.png') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
                 <div class="max-w-xl">

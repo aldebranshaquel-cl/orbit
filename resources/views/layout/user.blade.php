@@ -44,9 +44,9 @@
                     @if (Auth::user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="header-btn">Admin</a>
                     @else
-                        <span class="header-btn">
+                        <a class="header-btn" href="{{ route('profile.edit') }}">
                             Halo, {{ Str::before(Auth::user()->name, ' ') }}
-                        </span>
+                        </a>
                     @endif
 
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
