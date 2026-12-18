@@ -51,7 +51,6 @@ class GameSeeder extends Seeder
         'cover' => 'game/3.png',
     ]);
     
-    // 2) Data dummy: 12 game acak dibuat oleh GameFactory
     Game::factory()->count(12)->create();
     }
 }

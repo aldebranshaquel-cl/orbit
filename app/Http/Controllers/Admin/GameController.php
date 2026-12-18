@@ -14,7 +14,7 @@ class GameController extends Controller
     {
         $game = Game::with('kategori')
             ->when($request->q, function ($query, $cari) {
-                $query->where('nama_game', 'like', "%{$cari}%");
+                $query->where('nama_game', 'like', "%{$cari}%");    
             })
             ->orderBy('nama_game')
             ->paginate(9);
@@ -22,7 +22,7 @@ class GameController extends Controller
         return view('admin.data-game', compact('game'));
     }
         
-     public function create()
+    public function create()
     {
         $kategori = Kategori::orderBy('nama_kategori')->get();
         $game = new Game();
@@ -70,7 +70,7 @@ class GameController extends Controller
             'kategori_id' => 'Kategori',
             'nama_game'   => 'Nama game',
             'developer'   => 'Developer',
-            'publisher'  => 'Publisher',
+            'publisher'   => 'Publisher',
             'tahun_rilis' => 'Tahun rilis',
             'platform'    => 'Platform',
             'deskripsi'   => 'Deskripsi',
@@ -96,11 +96,7 @@ class GameController extends Controller
         $data = $this->validasi($request);
 
         if ($request->hasFile('cover')) {
-
-            // Hapus cover lama jika berasal dari Storage
             $this->hapusCover($game);
-
-            // Simpan cover baru
             $data['cover'] = $request->file('cover')->store('covers', 'public');
         }
 

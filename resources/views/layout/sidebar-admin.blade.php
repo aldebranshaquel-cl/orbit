@@ -6,9 +6,7 @@
     </a>
 
     <div class="flex-grow-1 overflow-y-auto">
-
         <div class="sidebar-menu-section">
-
             <div class="sidebar-menu-title">Menu</div>
 
             <ul class="sidebar-menu-list">
@@ -21,7 +19,6 @@
 
                         <i class="bi bi-grid-fill"></i>
                         <span>Dashboard</span>
-
                     </a>
                 </li>
 
@@ -33,7 +30,6 @@
 
                         <i class="bi bi-controller"></i>
                         <span>Data Game</span>
-
                     </a>
                 </li>
 
@@ -45,14 +41,12 @@
 
                         <i class="bi bi-tags"></i>
                         <span>Kategori</span>
-
                     </a>
                 </li>
 
             </ul>
 
         </div>
-
     </div>
 
 </div>

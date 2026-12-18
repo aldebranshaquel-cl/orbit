@@ -1,9 +1,6 @@
 
 @extends('layout.admin')
 
-@section('title', 'Detail Game')
-@section('subtitle', 'Informasi lengkap game yang dipilih')
-
 @section('content')
 
 <style>
@@ -105,7 +102,6 @@
                 <br>
                 {{ $game->deskripsi }}
             </p>
-
 
             <p>
                 <strong>Developer:</strong>

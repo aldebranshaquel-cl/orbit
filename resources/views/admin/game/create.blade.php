@@ -1,8 +1,5 @@
 @extends('layout.admin')
  
-@section('title', 'Tambah Game')
-@section('subtitle', 'Isi formulir berikut untuk menambah game baru')
- 
 @section('content')
   <div class="text-start">
   <form action="{{ route('admin.game.store') }}"

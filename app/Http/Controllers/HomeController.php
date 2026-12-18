@@ -16,7 +16,7 @@ class HomeController extends Controller
             $query->where('nama_game', 'like', '%' . $request->q . '%');
         }
 
-        $game = $query->latest()->paginate(9)->withQueryString();
+        $game = $query->orderBy('nama_game')->paginate(9)->withQueryString();
 
         return view('user.home', compact('game'));
     }

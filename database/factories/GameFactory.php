@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class GameFactory extends Factory
 {
     /**
-    * "Cetakan" satu data buku palsu.
+    * "Cetakan" satu data game palsu.
     */
     public function definition(): array
     {

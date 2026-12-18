@@ -1,8 +1,5 @@
 @extends('layout.admin')
  
-@section('title', 'Ubah Kategori')
-@section('subtitle', 'Perbarui nama kategori yang dipilih')
- 
 @section('content')
   <div class="text-start">
     <form action="{{ route('admin.kategori.update', $kategori) }}" method="POST">

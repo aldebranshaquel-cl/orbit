@@ -25,9 +25,8 @@
         <header class="navbar-custom">
 
             <div class="navbar-left">
-
                 <div class="dropdown">
-
+                    
                     <button class="navbar-profile-btn dropdown-toggle"
                         type="button"
                         data-bs-toggle="dropdown"

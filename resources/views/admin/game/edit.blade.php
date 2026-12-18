@@ -1,8 +1,5 @@
 @extends('layout.admin')
  
-@section('title', 'Ubah Game')
-@section('subtitle', 'Perbarui data game yang dipilih')
- 
 @section('content')
   <div class="text-start">
     <form action="{{ route('admin.game.update', $game) }}"

@@ -1,11 +1,9 @@
 @extends('layout.admin')
  
-@section('title', 'Tambah Kategori')
-@section('subtitle', 'Tambahkan kategori game baru')
- 
 @section('content')
   <div class="text-start">
     <form action="{{ route('admin.kategori.store') }}" method="POST">
+      
       @csrf
  
       @include('admin.kategori._form')

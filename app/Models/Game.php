@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Game extends Model
 {
-    use HasFactory; // agar model dapat memakai BukuFactory
+    use HasFactory; 
 
     protected $table = 'games';
     
@@ -23,7 +23,6 @@ class Game extends Model
         'cover'
     ];
 
-    // Setiap game dimiliki oleh satu kategori
     public function kategori()
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
@@ -32,11 +31,11 @@ class Game extends Model
     public function getCoverUrlAttribute(): string
     {
         if (! $this->cover) {
-            return asset('assetsUser/img/course/1.png');   // gambar bawaan
+            return asset('assetsUser/img/course/1.png');  
         }
  
         return str_starts_with($this->cover, 'course/')
-            ? asset('assetsUser/img/' . $this->cover)       // aset template
-            : asset('storage/' . $this->cover);             // hasil upload
+            ? asset('assetsUser/img/' . $this->cover)       
+            : asset('storage/' . $this->cover);             
     }
 }

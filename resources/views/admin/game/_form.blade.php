@@ -8,12 +8,12 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
- 
+
     <div class="col-md-6">
         <label for="kategori_id" class="form-label">Kategori</label>
         <select id="kategori_id" name="kategori_id"
                 class="form-select @error('kategori_id') is-invalid @enderror">
-            <option value="">-- Pilih kategori --</option>
+            <option value=""> Pilih kategori </option>
             @foreach ($kategori as $item)
                 <option value="{{ $item->id }}"
                     @selected(old('kategori_id', $game->kategori_id) == $item->id)>
@@ -96,8 +96,7 @@
             <img src="{{ $game->cover_url }}"
                 alt="Cover {{ $game->nama_game }}"
                 class="img-thumbnail mt-2"
-                style="max-height:
-                 120px;">
+                style="max-height: 120px;">
         @endif
     </div>
 
